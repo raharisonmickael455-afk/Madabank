@@ -1,3 +1,4 @@
+
 from django.contrib.auth import get_user_model
 from django.test import TestCase
 from rest_framework.test import APIClient
@@ -9,20 +10,25 @@ from .models import LoyaltyProfile
 class LoyaltyApiTests(TestCase):
     def setUp(self):
         User = get_user_model()
-        self.user = User.objects.create_user("loyalty_user", password="StrongPass!2026")
-        self.admin = User.objects.create_user("loyalty_admin", password="StrongPass!2026")
+        self.user = User.objects.create_user(
+            "loyalty_user",
+            password="StrongPass!2026",
+        )
+        self.admin = User.objects.create_user(
+            "loyalty_admin",
+            password="StrongPass!2026",
+        )
         self.admin.profile.role = Profile.Role.ADMIN
         self.admin.profile.save()
         self.client = APIClient()
 
     def test_loyalty_level_is_demo_points_and_not_a_credit_score(self):
-        profile = LoyaltyProfile.objects.create(
-            user=self.user,
-            points=250,
-            level=3,
-        )
-        self.client.force_authenticate(self.user)
+        profile, _ = LoyaltyProfile.objects.get_or_create(user=self.user)
+        profile.points = 250
+        profile.level = 3
+        profile.save(update_fields=["points", "level"])
 
+        self.client.force_authenticate(self.user)
         response = self.client.get("/api/loyalty/")
 
         self.assertEqual(response.status_code, 200)
