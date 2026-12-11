@@ -1,0 +1,221 @@
+{
+  "bni_madagascar": {
+    "id": "bni_madagascar",
+    "display_name": "BNI Madagascar",
+    "category": "banks",
+    "logo": "assets/images/institutions/banks/bni_madagascar.png",
+    "source_url": "https://www.bni.mg/",
+    "verification_status": "FALLBACK",
+    "usage_terms": "Fallback local non verifie; ne pas presenter comme logo officiel.",
+    "verified_at": "2026-11-27"
+  },
+  "bred_madagasikara": {
+    "id": "bred_madagasikara",
+    "display_name": "BRED Madagasikara Banque Populaire",
+    "category": "banks",
+    "logo": "assets/images/institutions/banks/bred_madagasikara.png",
+    "source_url": "https://www.bred.mg/",
+    "verification_status": "FALLBACK",
+    "usage_terms": "Fallback fourni localement; provenance non verifiee."
+  },
+  "boa_madagascar": {
+    "id": "boa_madagascar",
+    "display_name": "BOA Madagascar",
+    "category": "banks",
+    "logo": "assets/images/institutions/banks/boa_madagascar.png",
+    "source_url": "https://www.boam.mg/",
+    "verification_status": "FALLBACK",
+    "usage_terms": "Fallback local non verifie; ne pas presenter comme logo officiel.",
+    "verified_at": "2026-11-27"
+  },
+  "bmoi": {
+    "id": "bmoi",
+    "display_name": "BMOI",
+    "category": "banks",
+    "logo": "assets/images/institutions/banks/bmoi.png",
+    "source_url": "https://www.b-moi.com/",
+    "verification_status": "FALLBACK",
+    "usage_terms": "Fallback local non verifie; ne pas presenter comme logo officiel.",
+    "verified_at": "2026-11-27"
+  },
+  "mcb_madagascar": {
+    "id": "mcb_madagascar",
+    "display_name": "MCB Madagascar",
+    "category": "banks",
+    "logo": "assets/images/institutions/banks/mcb_madagascar.png",
+    "source_url": "https://www.mcb.mu/",
+    "verification_status": "FALLBACK",
+    "usage_terms": "Fallback local non verifie; ne pas presenter comme logo officiel.",
+    "verified_at": "2026-11-27"
+  },
+  "sbm_madagascar": {
+    "id": "sbm_madagascar",
+    "display_name": "SBM Madagascar",
+    "category": "banks",
+    "logo": "assets/images/institutions/banks/sbm_madagascar.png",
+    "source_url": "https://www.sbmmadagascar.com/",
+    "verification_status": "FALLBACK",
+    "usage_terms": "Fallback local non verifie; ne pas presenter comme logo officiel.",
+    "verified_at": "2026-11-27"
+  },
+  "bgfibank_madagascar": {
+    "id": "bgfibank_madagascar",
+    "display_name": "BGFIBank Madagascar",
+    "category": "banks",
+    "logo": "assets/images/institutions/banks/bgfibank_madagascar.png",
+    "source_url": "https://groupebgfibank.com/",
+    "verification_status": "FALLBACK",
+    "usage_terms": "Fallback local non verifie; ne pas presenter comme logo officiel.",
+    "verified_at": "2026-11-27"
+  },
+  "accesbanque_madagascar": {
+    "id": "accesbanque_madagascar",
+    "display_name": "AccèsBanque Madagascar",
+    "category": "banks",
+    "logo": "assets/images/institutions/banks/accesbanque_madagascar.png",
+    "source_url": "https://www.accesbanque.mg/",
+    "verification_status": "FALLBACK",
+    "usage_terms": "Fallback local non verifie; ne pas presenter comme logo officiel.",
+    "verified_at": "2026-11-27"
+  },
+  "baobab_banque": {
+    "id": "baobab_banque",
+    "display_name": "Baobab Banque Madagascar",
+    "category": "banks",
+    "logo": "assets/images/institutions/banks/baobab_banque.png",
+    "source_url": "https://www.baobabgroup.com/",
+    "verification_status": "FALLBACK",
+    "usage_terms": "Fallback local non verifie; ne pas presenter comme logo officiel.",
+    "verified_at": "2026-11-27"
+  },
+  "sipem_banque": {
+    "id": "sipem_banque",
+    "display_name": "SIPEM Banque",
+    "category": "banks",
+    "logo": "assets/images/institutions/banks/sipem_banque.png",
+    "source_url": "https://www.sipem.mg/",
+    "verification_status": "FALLBACK",
+    "usage_terms": "Fallback local non verifie; ne pas presenter comme logo officiel.",
+    "verified_at": "2026-11-27"
+  },
+  "banky_first": {
+    "id": "banky_first",
+    "display_name": "Banky First",
+    "category": "banks",
+    "logo": "assets/images/institutions/banks/banky_first.png",
+    "source_url": "https://www.bankyfirst.mg/",
+    "verification_status": "FALLBACK",
+    "usage_terms": "Fallback local non verifie; ne pas presenter comme logo officiel.",
+    "verified_at": "2026-11-27"
+  },
+  "afg_bank_madagascar": {
+    "id": "afg_bank_madagascar",
+    "display_name": "AFG Bank Madagascar",
+    "category": "banks",
+    "logo": "assets/images/institutions/banks/afg_bank_madagascar.png",
+    "source_url": "https://www.afgbank.com/",
+    "verification_status": "FALLBACK",
+    "usage_terms": "Fallback local non verifie; ne pas presenter comme logo officiel.",
+    "verified_at": "2026-11-27"
+  },
+  "cecam": {
+    "id": "cecam",
+    "display_name": "CECAM",
+    "category": "microfinance",
+    "logo": "assets/images/institutions/microfinance/cecam.png",
+    "source_url": "https://www.cecam.mg/",
+    "verification_status": "FALLBACK",
+    "usage_terms": "Fallback local non verifie; ne pas presenter comme logo officiel.",
+    "verified_at": "2026-11-27"
+  },
+  "otiv": {
+    "id": "otiv",
+    "display_name": "OTIV",
+    "category": "microfinance",
+    "logo": "assets/images/institutions/microfinance/otiv.png",
+    "source_url": "https://www.otiv.mg/",
+    "verification_status": "FALLBACK",
+    "usage_terms": "Fallback local non verifie; ne pas presenter comme logo officiel.",
+    "verified_at": "2026-11-27"
+  },
+  "acep_madagascar": {
+    "id": "acep_madagascar",
+    "display_name": "ACEP Madagascar",
+    "category": "microfinance",
+    "logo": "assets/images/institutions/microfinance/acep_madagascar.png",
+    "source_url": "https://acep.mg/",
+    "verification_status": "FALLBACK",
+    "usage_terms": "Fallback local non verifie; ne pas presenter comme logo officiel.",
+    "verified_at": "2026-11-27"
+  },
+  "pamf": {
+    "id": "pamf",
+    "display_name": "PAMF",
+    "category": "microfinance",
+    "logo": "assets/images/institutions/microfinance/pamf.png",
+    "source_url": "https://www.pamf.mg/",
+    "verification_status": "FALLBACK",
+    "usage_terms": "Fallback local non verifie; ne pas presenter comme logo officiel.",
+    "verified_at": "2026-11-27"
+  },
+  "smmec": {
+    "id": "smmec",
+    "display_name": "SMMEC",
+    "category": "microfinance",
+    "logo": "assets/images/institutions/microfinance/smmec.png",
+    "source_url": "https://www.smmec.mg/",
+    "verification_status": "FALLBACK",
+    "usage_terms": "Fallback local non verifie; ne pas presenter comme logo officiel.",
+    "verified_at": "2026-11-27"
+  },
+  "vahatra": {
+    "id": "vahatra",
+    "display_name": "Vahatra",
+    "category": "microfinance",
+    "logo": "assets/images/institutions/microfinance/vahatra.png",
+    "source_url": "https://www.vahatra.mg/",
+    "verification_status": "FALLBACK",
+    "usage_terms": "Fallback local non verifie; ne pas presenter comme logo officiel.",
+    "verified_at": "2026-11-27"
+  },
+  "vola_mahasoa": {
+    "id": "vola_mahasoa",
+    "display_name": "Vola Mahasoa",
+    "category": "microfinance",
+    "logo": "assets/images/institutions/microfinance/vola_mahasoa.png",
+    "source_url": "https://www.volamahasoa.mg/",
+    "verification_status": "FALLBACK",
+    "usage_terms": "Fallback local non verifie; ne pas presenter comme logo officiel.",
+    "verified_at": "2026-11-27"
+  },
+  "mvola_yas": {
+    "id": "mvola_yas",
+    "display_name": "MVola - Yas Madagascar",
+    "category": "mobile_money",
+    "logo": "assets/images/institutions/mobile_money/mvola_yas.png",
+    "source_url": "https://www.mvola.mg/",
+    "verification_status": "FALLBACK",
+    "usage_terms": "Fallback local non verifie; ne pas presenter comme logo officiel.",
+    "verified_at": "2026-11-27"
+  },
+  "orange_money": {
+    "id": "orange_money",
+    "display_name": "Orange Money - Orange Madagascar",
+    "category": "mobile_money",
+    "logo": "assets/images/institutions/mobile_money/orange_money.png",
+    "source_url": "https://www.orange.mg/",
+    "verification_status": "FALLBACK",
+    "usage_terms": "Fallback local non verifie; ne pas presenter comme logo officiel.",
+    "verified_at": "2026-11-27"
+  },
+  "airtel_money": {
+    "id": "airtel_money",
+    "display_name": "Airtel Money - Airtel Madagascar",
+    "category": "mobile_money",
+    "logo": "assets/images/institutions/mobile_money/airtel_money.png",
+    "source_url": "https://www.airtel.mg/",
+    "verification_status": "FALLBACK",
+    "usage_terms": "Fallback local non verifie; ne pas presenter comme logo officiel.",
+    "verified_at": "2026-11-27"
+  }
+}

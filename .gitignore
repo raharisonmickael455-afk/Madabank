@@ -1,0 +1,51 @@
+﻿# Secrets et configuration locale
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+
+# Sauvegardes et données locales
+backups/
+**/backups/
+*.sqlite3
+*.db
+*.sql
+*.dump
+*.bak
+
+# Python / Django
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+build/
+
+# Dépendances et fichiers temporaires
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+
+# Certificats et clés privées
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Fichiers locaux et potentiellement privés
+.vscode/
+**/.vscode/
+backend/media/
+note.txt
+query
