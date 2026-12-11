@@ -49,3 +49,5 @@ Thumbs.db
 backend/media/
 note.txt
 query
+
+backend/staticfiles/
