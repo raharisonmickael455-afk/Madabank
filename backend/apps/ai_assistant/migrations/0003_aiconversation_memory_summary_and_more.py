@@ -4,36 +4,66 @@ from django.db import migrations, models
 
 
 def add_missing_fields(apps, schema_editor):
-    Conversation = apps.get_model("ai_assistant", "AIConversation")
-    Message = apps.get_model("ai_assistant", "AIMessage")
-    table = Conversation._meta.db_table
+    connection = schema_editor.connection
 
-    with schema_editor.connection.cursor() as cursor:
-        columns = {
-            column.name
-            for column in schema_editor.connection.introspection.get_table_description(
-                cursor, table
-            )
-        }
+    with connection.cursor() as cursor:
+        cursor.execute("""
+            SELECT COLUMN_NAME
+            FROM INFORMATION_SCHEMA.COLUMNS
+            WHERE TABLE_SCHEMA = DATABASE()
+              AND TABLE_NAME = 'ai_assistant_aiconversation'
+        """)
+        columns = {row[0] for row in cursor.fetchall()}
 
-    fields = {
-        "memory_summary": models.TextField(
-            blank=True,
-            default="",
-        ),
-        "memory_summary_through": models.ForeignKey(
-            to=Message,
-            on_delete=django.db.models.deletion.SET_NULL,
-            null=True,
-            blank=True,
-            related_name="+",
-        ),
-    }
+        # 1. Créer la colonne si elle manque.
+        if "memory_summary" not in columns:
+            cursor.execute("""
+                ALTER TABLE ai_assistant_aiconversation
+                ADD COLUMN memory_summary LONGTEXT NOT NULL
+            """)
 
-    for field_name, field in fields.items():
-        if field_name not in columns:
-            field.contribute_to_class(Conversation, field_name)
-            schema_editor.add_field(Conversation, field)
+        if "memory_summary_through_id" not in columns:
+            cursor.execute("""
+                ALTER TABLE ai_assistant_aiconversation
+                ADD COLUMN memory_summary_through_id BIGINT NULL
+            """)
+
+        # 2. Créer l'index séparément.
+        cursor.execute("""
+            SELECT INDEX_NAME
+            FROM INFORMATION_SCHEMA.STATISTICS
+            WHERE TABLE_SCHEMA = DATABASE()
+              AND TABLE_NAME = 'ai_assistant_aiconversation'
+        """)
+        indexes = {row[0] for row in cursor.fetchall()}
+
+        index_name = "idx_aiconv_mem_summary_through"
+
+        if index_name not in indexes:
+            cursor.execute("""
+                CREATE INDEX idx_aiconv_mem_summary_through
+                ON ai_assistant_aiconversation
+                (memory_summary_through_id)
+            """)
+
+        # 3. Créer la clé étrangère si elle manque.
+        cursor.execute("""
+            SELECT CONSTRAINT_NAME
+            FROM INFORMATION_SCHEMA.KEY_COLUMN_USAGE
+            WHERE TABLE_SCHEMA = DATABASE()
+              AND TABLE_NAME = 'ai_assistant_aiconversation'
+              AND COLUMN_NAME = 'memory_summary_through_id'
+              AND REFERENCED_TABLE_NAME = 'ai_assistant_aimessage'
+        """)
+        foreign_keys = cursor.fetchall()
+
+        if not foreign_keys:
+            cursor.execute("""
+                ALTER TABLE ai_assistant_aiconversation
+                ADD CONSTRAINT fk_aiconv_mem_summary_through
+                FOREIGN KEY (memory_summary_through_id)
+                REFERENCES ai_assistant_aimessage (id)
+            """)
 
 
 class Migration(migrations.Migration):
