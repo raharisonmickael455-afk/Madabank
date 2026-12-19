@@ -5,6 +5,7 @@ from django.db import migrations, models
 
 def add_missing_fields(apps, schema_editor):
     Conversation = apps.get_model("ai_assistant", "AIConversation")
+    Message = apps.get_model("ai_assistant", "AIMessage")
     table = Conversation._meta.db_table
 
     with schema_editor.connection.cursor() as cursor:
@@ -15,11 +16,24 @@ def add_missing_fields(apps, schema_editor):
             )
         }
 
-    for field_name in ("memory_summary", "memory_summary_through"):
+    fields = {
+        "memory_summary": models.TextField(
+            blank=True,
+            default="",
+        ),
+        "memory_summary_through": models.ForeignKey(
+            to=Message,
+            on_delete=django.db.models.deletion.SET_NULL,
+            null=True,
+            blank=True,
+            related_name="+",
+        ),
+    }
+
+    for field_name, field in fields.items():
         if field_name not in columns:
-            field = Conversation._meta.get_field(field_name)
+            field.contribute_to_class(Conversation, field_name)
             schema_editor.add_field(Conversation, field)
-            columns.add(field_name)
 
 
 class Migration(migrations.Migration):
