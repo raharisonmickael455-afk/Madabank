@@ -355,6 +355,9 @@ DEFAULT_FROM_EMAIL = os.getenv(
 
 SERVER_EMAIL = DEFAULT_FROM_EMAIL
 
+RESEND_API_KEY = os.getenv("RESEND_API_KEY", "")
+RESEND_FROM_EMAIL = os.getenv("RESEND_FROM_EMAIL", "")
+
 
 # ============================================================
 # PASSWORD RESET

@@ -75,31 +75,21 @@ def _frontend_reset_url_is_configured():
         and parsed.port is not None
     )
 
-
 def email_delivery_configuration_problem():
-    required = {
-        "EMAIL_HOST": settings.EMAIL_HOST,
-        "DEFAULT_FROM_EMAIL": settings.DEFAULT_FROM_EMAIL,
-    }
-    missing = [name for name, value in required.items() if not str(value).strip()]
+    missing = []
+
+    if not settings.RESEND_API_KEY:
+        missing.append("RESEND_API_KEY")
+
+    if not settings.RESEND_FROM_EMAIL:
+        missing.append("RESEND_FROM_EMAIL")
+
     if not _frontend_reset_url_is_configured():
         missing.append("FRONTEND_PASSWORD_RESET_URL")
-    if settings.EMAIL_USE_TLS and settings.EMAIL_USE_SSL:
-        return "EMAIL_USE_TLS et EMAIL_USE_SSL ne peuvent pas être activés simultanément."
-    if settings.EMAIL_PORT < 1 or settings.EMAIL_PORT > 65535:
-        return "EMAIL_PORT doit être compris entre 1 et 65535."
-    if bool(settings.EMAIL_HOST_USER) != bool(settings.EMAIL_HOST_PASSWORD):
-        missing.append("EMAIL_HOST_USER et EMAIL_HOST_PASSWORD doivent être renseignés ensemble")
-    backend = settings.EMAIL_BACKEND
-    test_backend = (
-        settings.DEBUG
-        and backend == "django.core.mail.backends.locmem.EmailBackend"
-    )
-    smtp_backend = backend == "django.core.mail.backends.smtp.EmailBackend"
-    if not smtp_backend and not test_backend:
-        return "EMAIL_BACKEND doit utiliser le backend SMTP Django."
+
     if missing:
-        return "Configuration SMTP incomplète : " + ", ".join(missing) + "."
+        return "Configuration Resend incomplète : " + ", ".join(missing) + "."
+
     return None
 
 
@@ -163,38 +153,54 @@ def _reset_link(user):
         default_token_generator.make_token(user),
     )
 
-
 def send_password_reset_email(user):
     token = default_token_generator.make_token(user)
     reset_link = build_reset_url(user, token)
+
     context = {
         "name": user.get_full_name() or user.get_username(),
         "reset_url": reset_link,
         "app_reset_url": build_reset_app_url(user, token),
         "expires_in_minutes": _expires_in_minutes(),
     }
+
     message = render_to_string(
         "accounts/password_reset_email.txt",
         context,
     )
+    html_message = render_to_string(
+        "accounts/password_reset_email.html",
+        context,
+    )
+
+    payload = {
+        "from": settings.RESEND_FROM_EMAIL,
+        "to": [user.email],
+        "subject": "Réinitialisation du mot de passe MadaBank",
+        "text": message,
+        "html": html_message,
+    }
+
+    request = Request(
+        "https://api.resend.com/emails",
+        data=json.dumps(payload).encode("utf-8"),
+        headers={
+            "Authorization": f"Bearer {settings.RESEND_API_KEY}",
+            "Content-Type": "application/json",
+        },
+        method="POST",
+    )
+
     try:
-        email = EmailMultiAlternatives(
-            "Réinitialisation du mot de passe MadaBank",
-            message,
-            settings.DEFAULT_FROM_EMAIL,
-            [user.email],
-        )
-        email.attach_alternative(
-            render_to_string("accounts/password_reset_email.html", context),
-            "text/html",
-        )
-        sent = email.send(fail_silently=False)
-    except (OSError, smtplib.SMTPException, BadHeaderError, ValueError) as exc:
+        with urlopen(request, timeout=20) as response:
+            result = json.load(response)
+
+        if not result.get("id"):
+            raise PasswordResetDeliveryError
+
+    except (URLError, OSError, TimeoutError, json.JSONDecodeError) as exc:
         raise PasswordResetDeliveryError from exc
-    if sent != 1:
-        raise PasswordResetDeliveryError
-
-
+    
 class TwilioSmsProvider:
     def send(self, destination, message):
         account_sid = settings.TWILIO_ACCOUNT_SID
