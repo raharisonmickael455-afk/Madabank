@@ -2,6 +2,10 @@ import base64
 import json
 import re
 import smtplib
+import logging
+from urllib.error import HTTPError, URLError
+from urllib.error import URLError
+logger = logging.getLogger(__name__)
 from typing import Callable, Protocol
 from urllib.error import URLError
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
@@ -191,14 +195,24 @@ def send_password_reset_email(user):
         method="POST",
     )
 
-    try:
+       try:
         with urlopen(request, timeout=20) as response:
             result = json.load(response)
 
         if not result.get("id"):
             raise PasswordResetDeliveryError
 
+    except HTTPError as exc:
+        error_body = exc.read().decode("utf-8", errors="replace")
+        logger.error(
+            "Resend API error: status=%s response=%s",
+            exc.code,
+            error_body,
+        )
+        raise PasswordResetDeliveryError from exc
+
     except (URLError, OSError, TimeoutError, json.JSONDecodeError) as exc:
+        logger.exception("Resend connection error")
         raise PasswordResetDeliveryError from exc
     
 class TwilioSmsProvider:
