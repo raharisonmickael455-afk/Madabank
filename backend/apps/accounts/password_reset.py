@@ -1,4 +1,4 @@
-import base64
+﻿import base64
 import json
 import re
 import smtplib
@@ -47,7 +47,7 @@ def canonicalize_phone(value):
         return f"+261{digits}"
     if digits.startswith("261") and 7 <= len(digits) <= 15:
         return f"+{digits}"
-    raise ValueError("Numéro non pris en charge.")
+    raise ValueError("NumÃ©ro non pris en charge.")
 
 
 def phone_lookup_values(phone):
@@ -92,7 +92,7 @@ def email_delivery_configuration_problem():
         missing.append("FRONTEND_PASSWORD_RESET_URL")
 
     if missing:
-        return "Configuration Resend incomplète : " + ", ".join(missing) + "."
+        return "Configuration Resend incomplÃ¨te : " + ", ".join(missing) + "."
 
     return None
 
@@ -180,7 +180,7 @@ def send_password_reset_email(user):
     payload = {
         "from": settings.RESEND_FROM_EMAIL,
         "to": [user.email],
-        "subject": "Réinitialisation du mot de passe MadaBank",
+        "subject": "RÃ©initialisation du mot de passe MadaBank",
         "text": message,
         "html": html_message,
     }
@@ -195,7 +195,7 @@ def send_password_reset_email(user):
         method="POST",
     )
 
-       try:
+    try:
         with urlopen(request, timeout=20) as response:
             result = json.load(response)
 
